@@ -1,17 +1,87 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.tsx";
+import Timeline from "../components/Timeline.tsx";
+import About from "../components/About.tsx";
+import Offcuts from "../components/Offcuts.astro";
+import ContactFooter from "../components/ContactFooter.tsx";
+import { profile } from "../data/timeline";
 
+const nav = [
+  { label: "timeline", href: "#timeline" },
+  { label: "about", href: "#about" },
+  { label: "offcuts", href: "#offcuts" },
+  { label: "contact", href: "#contact" },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <nav class="dock">
+    <a href="#top" class="dock-brand">
+      <span class="dock-mark">U</span>
+      <span class="mono">{profile.name}</span>
+    </a>
+    <div class="dock-links">
+      {nav.map((n) => (
+        <a href={n.href} class="mono">{n.label}</a>
+      ))}
+    </div>
+  </nav>
+
+  <main>
+    <Hero client:load />
+    <Timeline client:visible />
+    <About client:visible />
+    <Offcuts />
+    <ContactFooter client:visible />
+  </main>
+</Layout>
+
+<style>
+  .dock {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem var(--gutter);
+    background: color-mix(in oklab, var(--bg) 72%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 0.5px solid var(--border-faint);
+  }
+  .dock-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--text-hi);
+  }
+  .dock-mark {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 0.5px solid var(--border-strong);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .dock-links {
+    display: flex;
+    gap: 1.1rem;
+  }
+  .dock-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--d-base) var(--ease-out);
+  }
+  .dock-links a:hover { color: var(--text-hi); }
+  @media (max-width: 520px) {
+    .dock-brand .mono { display: none; }
+    .dock-links { gap: 0.9rem; }
+  }
+</style>

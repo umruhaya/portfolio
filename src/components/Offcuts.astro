@@ -1,0 +1,82 @@
+---
+import { offcuts } from "../data/timeline";
+
+// duplicate the list once for a seamless loop
+const track = [...offcuts, ...offcuts];
+---
+
+<section id="offcuts" class="section">
+  <div class="container mb-8 flex items-end justify-between flex-wrap gap-4">
+    <div>
+      <p class="eyebrow mb-2">03 · offcuts</p>
+      <h2 style="font-size:var(--t-h2)">
+        Smaller things,<br />
+        <span style="color:var(--text-muted)">still shipped.</span>
+      </h2>
+    </div>
+    <p class="mono max-w-[34ch]" style="color:var(--text-subtle)">
+      freelance & side work. hover to pause.
+    </p>
+  </div>
+
+  <div class="marquee-viewport">
+    <div class="marquee-track">
+      {track.map((o, i) => (
+        <a
+          class="offcut glass"
+          href={o.href ?? "#"}
+          target={o.href ? "_blank" : undefined}
+          rel="noreferrer"
+        >
+          <div class="mono" style="color:var(--text-subtle)">
+            {String((i % offcuts.length) + 1).padStart(2, "0")} · offcut
+          </div>
+          <div class="offcut-title">{o.title}</div>
+          <p class="offcut-blurb">{o.blurb}</p>
+          <div class="offcut-tags">
+            {o.tags.map((t) => (
+              <span class="tag">{t}</span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .offcut {
+    flex: 0 0 auto;
+    width: clamp(260px, 32vw, 360px);
+    margin-right: clamp(14px, 1.6vw, 24px);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 220ms var(--ease-out), background 220ms var(--ease-out);
+  }
+  .offcut:hover {
+    border-color: var(--border-strong);
+    background: rgba(245, 240, 232, 0.06);
+  }
+  .offcut-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--text-hi);
+  }
+  .offcut-blurb {
+    font-size: var(--t-body-sm);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .offcut-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+</style>
