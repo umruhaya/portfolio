@@ -118,7 +118,7 @@ interface RowProps {
   onRef: (el: HTMLDivElement | null) => void;
 }
 
-function Row({ node, index, active, onRef }: RowProps) {
+function Row({ node, active, onRef }: RowProps) {
   // structural rows stay at full opacity; content rows dim when inactive
   const structural = node.kind === "company" || node.kind === "education-header";
   const opacity = active || structural ? 1 : 0.55;
