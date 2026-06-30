@@ -148,6 +148,30 @@ h1, h2, h3, h4 {
 .tag--cool { color: var(--accent-cool); border-color: rgba(127, 166, 199, 0.32); }
 .tag--warm { color: var(--accent-warm); border-color: rgba(201, 111, 74, 0.32); }
 
+/* breadcrumb (timeline detail panel) */
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  line-height: 1.6;
+}
+.breadcrumb-sep {
+  color: var(--text-faint);
+}
+.breadcrumb-current {
+  color: var(--text);
+}
+
+/* subgroup label (education / section dividers in timeline) */
+.subgroup-label {
+  color: var(--text-muted);
+}
+
 /* glass panel */
 .glass {
   background: var(--surface-glass);
