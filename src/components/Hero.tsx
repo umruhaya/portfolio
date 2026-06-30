@@ -66,9 +66,20 @@ export default function Hero() {
       {/* top status bar */}
       <div className="relative flex items-center justify-between mono">
         <span>{profile.site}</span>
-        <span className="flex items-center gap-2">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
-          Lahore · {now || "--:--"} PKT
+        <span className="flex items-center gap-4">
+          <a
+            className="tag tag--accent"
+            href="https://cdn.umernaeem.com/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+          >
+            résumé ↓ pdf
+          </a>
+          <span className="flex items-center gap-2">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+            Lahore · {now || "--:--"} PKT
+          </span>
         </span>
       </div>
 
